@@ -6,10 +6,11 @@ Lema de marca: **_Naturaleza & Descanso_**.
 
 ## Qué es este proyecto
 
-Portal de promoción de la finca (marketing + SEO) con reservas. Hoy **no hay
-backend**: las integraciones de reserva directa y Airbnb están preparadas pero
-pendientes de conectar. El objetivo del sitio es promocionar la finca con
-imágenes, videos y contenido indexable, y canalizar reservas.
+Portal de promoción de la finca (marketing + SEO) con reservas. La disponibilidad
+y los precios vienen del backend (Payload, en la carpeta hermana `Backend/`); la
+solicitud se envía por WhatsApp. Airbnb está preparado, pendiente del anuncio. El objetivo del sitio es promocionar la finca con
+imágenes, videos y contenido indexable, y canalizar reservas. La finca es **solo
+hospedaje**: no ofrecer eventos ni celebraciones en los textos.
 
 Páginas:
 
@@ -40,6 +41,7 @@ pnpm lint:fix      # ESLint con auto-fix
 pnpm typecheck     # TypeScript sin emitir (tsc --noEmit)
 pnpm format        # Prettier: formatea todo
 pnpm format:check  # Prettier: verifica formato (no escribe)
+pnpm test          # pruebas de fechas y precios (node --test)
 pnpm check         # format:check + lint + typecheck (usar antes de commit/PR)
 
 pnpm dlx react-doctor@latest src   # auditoría React (objetivo: 100/100)
@@ -57,6 +59,7 @@ src/
     layout.tsx          # fuentes, metadatos globales, header/footer, JSON-LD del negocio
     page.tsx            # Home (ensambla las secciones)
     la-casa/page.tsx    # Historia de la finca
+    api/disponibilidad/route.ts  # pasa los datos del backend, con caché de 5 min
     sitemap.ts, robots.ts
     globals.css         # tokens de diseño (@theme) + estilos base
   components/
@@ -65,6 +68,7 @@ src/
     ui.tsx              # Button, Eyebrow, Section
     icons.tsx           # PalmFrond (firma) + iconos de amenidades
     media-placeholder.tsx  # marcador para fotos/videos aún no disponibles
+    calendario-reserva.tsx # calendario con precio ("use client")
     json-ld.tsx         # inserta JSON-LD escapado (seguro contra XSS)
     sections/
       hero.tsx
@@ -115,16 +119,18 @@ que describe qué va en cada lugar. Al recibir el material:
 4. Para videos: usar `<video>` local o incrustar (YouTube/Vimeo) en el Hero y en
    la sección "En movimiento".
 
-## Integraciones (pendientes — no hay backend)
+## Integraciones
 
 Configuradas en `src/lib/site.ts` (`integrations`) y por variables de entorno
 (ver `.env.local.example`):
 
 - **Airbnb**: define `NEXT_PUBLIC_AIRBNB_URL` con la URL del anuncio y aparecen
   automáticamente los botones "Ver/Reservar en Airbnb".
-- **Reserva directa**: el formulario en `sections/booking.tsx` está visible pero
-  deshabilitado (`directBookingEnabled: false`). Al haber backend, conectar
-  disponibilidad + pagos y habilitar el envío.
+- **Disponibilidad y precios**: definir `BACKEND_URL` (solo servidor). El navegador
+  pide `/api/disponibilidad` al acercarse al calendario. **Las reglas de tarifas
+  viven en el backend**; `src/lib/estadia.ts` solo suma noches. Si el backend no
+  responde, el sitio invita a escribir por WhatsApp.
+- El sitio **no aparta fechas**: eso se activará junto con el pago en línea.
 - **WhatsApp**: ya funciona (enlace `wa.me` con mensaje prellenado). Actualizar el
   número real en `site.contact.whatsapp`.
 

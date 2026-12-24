@@ -43,8 +43,7 @@ export default function Home() {
             <p className="text-tinta/80 mt-6 text-lg leading-relaxed">
               Villa Areka nace del deseo de volver a lo esencial: el agua, la
               sombra de las palmas y el silencio del atardecer llanero. Un lugar
-              pensado para reunir a la familia, celebrar y, sobre todo,
-              descansar.
+              pensado para reunir a la familia y, sobre todo, descansar.
             </p>
             <p className="text-tinta/80 mt-4 text-lg leading-relaxed">
               A pocos minutos de Villavicencio y a un paso de la naturaleza, es

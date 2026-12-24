@@ -23,6 +23,7 @@ pnpm dev                           # http://localhost:3000
 | `pnpm dev`   | Servidor de desarrollo |
 | `pnpm build` | Build de producción    |
 | `pnpm start` | Sirve el build         |
+| `pnpm test`  | Pruebas                |
 | `pnpm lint`  | ESLint                 |
 
 ## Páginas
@@ -35,12 +36,12 @@ pnpm dev                           # http://localhost:3000
 
 - **Contenido del negocio** (contacto, ubicación, amenidades, FAQ): `src/lib/site.ts`.
 - **Variables de entorno**: ver `.env.local.example`
-  (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_AIRBNB_URL`).
+  (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_AIRBNB_URL`, `BACKEND_URL`).
 
 ## Estado
 
-Sin backend todavía. La reserva por WhatsApp funciona; la reserva directa en línea
-y la publicación en Airbnb están preparadas y pendientes de conectar. Las fotos y
+El calendario muestra disponibilidad y precios del backend, y la solicitud se envía
+por WhatsApp. El pago en línea y el anuncio en Airbnb están pendientes. Las fotos y
 videos usan marcadores de posición hasta contar con el material real.
 
 Ver **`CLAUDE.md`** para la guía completa de arquitectura, diseño y convenciones.

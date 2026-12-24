@@ -40,16 +40,17 @@ export const site = {
   },
 } as const;
 
+/** Enlace que abre WhatsApp con el mensaje ya escrito. */
+export const enlaceWhatsApp = (mensaje: string) =>
+  `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
 /**
- * Integraciones externas — hoy son placeholders (no hay backend).
- * El enlace de Airbnb se toma de una variable de entorno para no tocar código
+ * Integraciones externas. El enlace de Airbnb se toma de una variable de entorno para no tocar código
  * cuando se publique el anuncio.
  */
 export const integrations = {
   /** URL del anuncio en Airbnb. Definir en NEXT_PUBLIC_AIRBNB_URL. */
   airbnbUrl: process.env.NEXT_PUBLIC_AIRBNB_URL ?? "",
-  /** ¿Está lista la reserva directa en el sitio? Cambiará al conectar el backend. */
-  directBookingEnabled: false,
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -102,8 +103,24 @@ export const amenities: Amenity[] = [
   {
     title: "Espacios para reunirse",
     description:
-      "Zonas sociales amplias, ideales para grupos, celebraciones y encuentros familiares.",
+      "Zonas sociales amplias, ideales para compartir en familia o con amigos.",
     icon: "wifi",
+  },
+];
+
+/** Cómo se reserva, en orden. */
+export const pasosReserva = [
+  {
+    titulo: "Elige tus fechas",
+    texto: "El calendario muestra los días libres y el precio total, con aseo.",
+  },
+  {
+    titulo: "Envía la solicitud",
+    texto: "Nos llega por WhatsApp y te confirmamos si la fecha sigue libre.",
+  },
+  {
+    titulo: "Paga el anticipo",
+    texto: "Con el anticipo, la reserva queda confirmada a tu nombre.",
   },
 ];
 
@@ -116,14 +133,14 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Cómo puedo reservar?",
-    a: "Pronto podrás reservar directamente desde este sitio y también a través de Airbnb. Mientras tanto, escríbenos por WhatsApp y te ayudamos con tu reserva.",
+    a: "Elige tus fechas en el calendario de este sitio, mira el precio total y envíanos la solicitud por WhatsApp. La reserva queda confirmada cuando recibimos el anticipo.",
   },
   {
     q: "¿Cuántas personas se pueden hospedar?",
-    a: "La finca es ideal para familias y grupos. La capacidad exacta y las tarifas se confirmarán al abrir las reservas.",
+    a: "Hasta 12 personas, en 4 habitaciones. El precio es por la finca completa, sin importar cuántos sean.",
   },
   {
     q: "¿Se alquila por días?",
-    a: "Sí. Villa Areka se alquila por días para estadías de descanso, celebraciones y encuentros familiares.",
+    a: "Sí. Villa Areka se alquila por días para estadías de descanso, en familia o con amigos. Tu grupo tiene la finca completa.",
   },
 ];

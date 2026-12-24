@@ -12,6 +12,8 @@ export type Disponibilidad = {
   capacidadMaxima: number;
   aseo: number;
   anticipoPorcentaje: number;
+  /** Política de cancelación, una regla por renglón. */
+  politica?: string[];
   noches: Noche[];
 };
 

@@ -136,6 +136,10 @@ export const faqs: Faq[] = [
     a: "Elige tus fechas en el calendario de este sitio, mira el precio total y envíanos la solicitud por WhatsApp. La reserva queda confirmada cuando recibimos el anticipo.",
   },
   {
+    q: "¿Puedo cancelar o cambiar la fecha?",
+    a: "Sí. Lo que se devuelve depende de los días que falten para tu llegada. Al elegir fechas en el calendario verás la política completa, antes de pagar.",
+  },
+  {
     q: "¿Cuántas personas se pueden hospedar?",
     a: "Hasta 12 personas, en 4 habitaciones. El precio es por la finca completa, sin importar cuántos sean.",
   },

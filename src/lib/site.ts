@@ -4,6 +4,8 @@
  * Los valores marcados como PENDIENTE se completan cuando el negocio los defina.
  */
 
+import { numeroWhatsApp } from "./whatsapp";
+
 export const site = {
   name: "Villa Areka",
   tagline: "Naturaleza & Descanso",
@@ -26,23 +28,24 @@ export const site = {
     fromBogota: "≈ 3 horas por la vía al Llano (Bogotá – Villavicencio)",
   },
 
+  // Vacío = no se muestra. No poner datos de relleno: el sitio está en línea.
   contact: {
-    // PENDIENTE: reemplazar por los datos reales del negocio.
-    phone: "+57 300 000 0000",
-    // WhatsApp en formato internacional sin signos (para el enlace wa.me).
-    whatsapp: "573000000000",
-    email: "hola@villaareka.com",
+    /** Se define en NEXT_PUBLIC_WHATSAPP. Al ponerlo aparecen los botones. */
+    whatsapp: numeroWhatsApp(process.env.NEXT_PUBLIC_WHATSAPP),
+    email: "", // PENDIENTE: requiere comprar el dominio
   },
 
   social: {
-    instagram: "https://instagram.com/villaareka", // PENDIENTE: usuario real
+    instagram: "", // PENDIENTE: usuario real
     facebook: "", // PENDIENTE
   },
-} as const;
+};
 
-/** Enlace que abre WhatsApp con el mensaje ya escrito. */
-export const enlaceWhatsApp = (mensaje: string) =>
-  `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+/** Enlace que abre WhatsApp con el mensaje ya escrito, o null si aún no hay número. */
+export const enlaceWhatsApp = (mensaje: string): string | null =>
+  site.contact.whatsapp
+    ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(mensaje)}`
+    : null;
 
 /**
  * Integraciones externas. El enlace de Airbnb se toma de una variable de entorno para no tocar código
@@ -133,7 +136,9 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Cómo puedo reservar?",
-    a: "Elige tus fechas en el calendario de este sitio, mira el precio total y envíanos la solicitud por WhatsApp. La reserva queda confirmada cuando recibimos el anticipo.",
+    a: site.contact.whatsapp
+      ? "Elige tus fechas en el calendario de este sitio, mira el precio total y envíanos la solicitud por WhatsApp. La reserva queda confirmada cuando recibimos el anticipo."
+      : "Muy pronto podrás enviar tu solicitud desde este sitio. Mientras tanto, elige tus fechas en el calendario para ver si están libres y cuánto cuesta la estadía.",
   },
   {
     q: "¿Puedo cancelar o cambiar la fecha?",

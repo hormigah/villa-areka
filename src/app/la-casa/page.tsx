@@ -163,7 +163,7 @@ export default function LaCasa() {
             Ven a vivir el descanso del Llano
           </h2>
           <div className="mt-2 flex flex-wrap justify-center gap-4">
-            <Button href="/#reservar">Reservar tu estadía</Button>
+            <Button href="/#reservar">Ver fechas y precios</Button>
             <Button href="/#galeria" variant="outline">
               Ver la galería
             </Button>

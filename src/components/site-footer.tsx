@@ -2,6 +2,13 @@ import Link from "next/link";
 import { nav, site, integrations } from "@/lib/site";
 import { PalmFrond } from "@/components/icons";
 
+const hayContacto = Boolean(
+  site.contact.whatsapp ||
+  site.contact.email ||
+  site.social.instagram ||
+  integrations.airbnbUrl,
+);
+
 export function SiteFooter() {
   return (
     <footer className="bg-selva text-arena">
@@ -34,53 +41,59 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h2 className="eyebrow text-arena/50">Contacto</h2>
-          <ul className="text-arena/80 mt-4 space-y-2 text-sm">
-            <li>
-              <a
-                href={`https://wa.me/${site.contact.whatsapp}`}
-                className="hover:text-oro transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${site.contact.email}`}
-                className="hover:text-oro transition-colors"
-              >
-                {site.contact.email}
-              </a>
-            </li>
-            {site.social.instagram && (
-              <li>
-                <a
-                  href={site.social.instagram}
-                  className="hover:text-oro transition-colors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Instagram
-                </a>
-              </li>
-            )}
-            {integrations.airbnbUrl && (
-              <li>
-                <a
-                  href={integrations.airbnbUrl}
-                  className="hover:text-oro transition-colors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Airbnb
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
+        {hayContacto && (
+          <div>
+            <h2 className="eyebrow text-arena/50">Contacto</h2>
+            <ul className="text-arena/80 mt-4 space-y-2 text-sm">
+              {site.contact.whatsapp && (
+                <li>
+                  <a
+                    href={`https://wa.me/${site.contact.whatsapp}`}
+                    className="hover:text-oro transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+              )}
+              {site.contact.email && (
+                <li>
+                  <a
+                    href={`mailto:${site.contact.email}`}
+                    className="hover:text-oro transition-colors"
+                  >
+                    {site.contact.email}
+                  </a>
+                </li>
+              )}
+              {site.social.instagram && (
+                <li>
+                  <a
+                    href={site.social.instagram}
+                    className="hover:text-oro transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Instagram
+                  </a>
+                </li>
+              )}
+              {integrations.airbnbUrl && (
+                <li>
+                  <a
+                    href={integrations.airbnbUrl}
+                    className="hover:text-oro transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Airbnb
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="border-t border-white/10">

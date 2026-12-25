@@ -43,7 +43,7 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Button href="#reservar">Reservar tu estadía</Button>
+            <Button href="#reservar">Ver fechas y precios</Button>
             {integrations.airbnbUrl ? (
               <Button href={integrations.airbnbUrl} variant="outline">
                 Ver en Airbnb

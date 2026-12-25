@@ -77,24 +77,40 @@ export function CalendarioReserva() {
 }
 
 function SinCalendario() {
+  const enlace = enlaceWhatsApp(
+    "¡Hola! Quiero reservar Villa Areka. ¿Qué fechas tienen disponibles?",
+  );
   return (
     <div role="status">
       <h3 className="display text-2xl">El calendario no cargó</h3>
       <p className="text-arena/75 mt-3">
-        Escríbenos las fechas que buscas y te decimos si están libres y cuánto
-        cuesta la estadía.
+        {enlace
+          ? "Escríbenos las fechas que buscas y te decimos si están libres y cuánto cuesta la estadía."
+          : "Recarga la página en unos minutos para ver las fechas libres y los precios."}
       </p>
-      <Button
-        href={enlaceWhatsApp(
-          "¡Hola! Quiero reservar Villa Areka. ¿Qué fechas tienen disponibles?",
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6"
-      >
-        Preguntar por WhatsApp
-      </Button>
+      {enlace && (
+        <BotonWhatsApp enlace={enlace} className="mt-6">
+          Preguntar por WhatsApp
+        </BotonWhatsApp>
+      )}
     </div>
+  );
+}
+
+function BotonWhatsApp(props: {
+  enlace: string;
+  className: string;
+  children: string;
+}) {
+  return (
+    <Button
+      href={props.enlace}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={props.className}
+    >
+      {props.children}
+    </Button>
   );
 }
 
@@ -287,7 +303,9 @@ function Resumen(props: {
 }) {
   const { datos, llegada, salida, personas } = props;
   const c = cotizar(llegada, salida, datos);
-  const mensaje = mensajeDeReserva({ ...c, llegada, salida, personas });
+  const enlace = enlaceWhatsApp(
+    mensajeDeReserva({ ...c, llegada, salida, personas }),
+  );
   return (
     <>
       <p className="text-sm">
@@ -318,14 +336,15 @@ function Resumen(props: {
           </ul>
         </details>
       )}
-      <Button
-        href={enlaceWhatsApp(mensaje)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-5 w-full"
-      >
-        Solicitar por WhatsApp
-      </Button>
+      {enlace ? (
+        <BotonWhatsApp enlace={enlace} className="mt-5 w-full">
+          Solicitar por WhatsApp
+        </BotonWhatsApp>
+      ) : (
+        <p className="text-oro-300 mt-4 text-sm">
+          Muy pronto podrás enviar tu solicitud desde aquí.
+        </p>
+      )}
     </>
   );
 }

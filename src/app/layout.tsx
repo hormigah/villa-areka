@@ -99,8 +99,8 @@ const lodgingJsonLd = {
   },
   hasMap: `https://www.google.com/maps/search/?api=1&query=${site.location.lat},${site.location.lng}`,
   areaServed: areasServed.map((name) => ({ "@type": "Place", name })),
-  telephone: site.contact.phone,
-  email: site.contact.email,
+  telephone: site.contact.whatsapp ? `+${site.contact.whatsapp}` : undefined,
+  email: site.contact.email || undefined,
   sameAs: [site.social.instagram, site.social.facebook].filter(Boolean),
   amenityFeature: [
     "Piscina",

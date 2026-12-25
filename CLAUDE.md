@@ -131,8 +131,8 @@ Configuradas en `src/lib/site.ts` (`integrations`) y por variables de entorno
   viven en el backend**; `src/lib/estadia.ts` solo suma noches. Si el backend no
   responde, el sitio invita a escribir por WhatsApp.
 - El sitio **no aparta fechas**: eso se activará junto con el pago en línea.
-- **WhatsApp**: ya funciona (enlace `wa.me` con mensaje prellenado). Actualizar el
-  número real en `site.contact.whatsapp`.
+- **WhatsApp**: definir `NEXT_PUBLIC_WHATSAPP` y volver a publicar. Sin esa variable
+  no aparecen botones, teléfono ni pasos de reserva. No usar números de relleno.
 
 ## SEO
 

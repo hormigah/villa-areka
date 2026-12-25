@@ -8,7 +8,7 @@ Lema de marca: **_Naturaleza & Descanso_**.
 
 Portal de promoción de la finca (marketing + SEO) con reservas. La disponibilidad
 y los precios vienen del backend (Payload, en la carpeta hermana `Backend/`); la
-solicitud se envía por WhatsApp. Airbnb está preparado, pendiente del anuncio. El objetivo del sitio es promocionar la finca con
+solicitud se envía con un formulario y llega al panel. Airbnb está preparado, pendiente del anuncio. El objetivo del sitio es promocionar la finca con
 imágenes, videos y contenido indexable, y canalizar reservas. La finca es **solo
 hospedaje**: no ofrecer eventos ni celebraciones en los textos.
 
@@ -130,9 +130,13 @@ Configuradas en `src/lib/site.ts` (`integrations`) y por variables de entorno
   pide `/api/disponibilidad` al acercarse al calendario. **Las reglas de tarifas
   viven en el backend**; `src/lib/estadia.ts` solo suma noches. Si el backend no
   responde, el sitio invita a escribir por WhatsApp.
-- El sitio **no aparta fechas**: eso se activará junto con el pago en línea.
+- **Solicitudes**: el formulario envía a `/api/solicitudes`, que las pasa al backend.
+  El backend valida todo y fija el precio. El sitio **no aparta fechas**: las aparta el
+  dueño al aceptar la solicitud en el panel.
+- **Datos personales**: `/datos-personales` usa `site.responsable`. Completarlo antes
+  de publicar el formulario.
 - **WhatsApp**: definir `NEXT_PUBLIC_WHATSAPP` y volver a publicar. Sin esa variable
-  no aparecen botones, teléfono ni pasos de reserva. No usar números de relleno.
+  no aparecen botones ni teléfono. No usar números de relleno.
 
 ## SEO
 

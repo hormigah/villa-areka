@@ -41,7 +41,7 @@ pnpm dev                           # http://localhost:3000
 ## Estado
 
 El calendario muestra disponibilidad y precios del backend, y la solicitud se envía
-por WhatsApp. El pago en línea y el anuncio en Airbnb están pendientes. Las fotos y
+con un formulario y llega al panel. El pago en línea y el anuncio en Airbnb están pendientes. Las fotos y
 videos usan marcadores de posición hasta contar con el material real.
 
 Ver **`CLAUDE.md`** para la guía completa de arquitectura, diseño y convenciones.

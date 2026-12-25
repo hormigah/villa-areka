@@ -35,6 +35,18 @@ export const site = {
     email: "", // PENDIENTE: requiere comprar el dominio
   },
 
+  /**
+   * Responsable de los datos personales (Ley 1581 de 2012). Sale en /datos-personales.
+   * PENDIENTE: nombre completo o razón social, y un correo o teléfono de contacto.
+   * No publicar el formulario sin estos datos.
+   */
+  responsable: {
+    nombre: "",
+    correo: "",
+    telefono: "",
+    direccion: "vereda Apiay, Villavicencio (Meta), Colombia",
+  },
+
   social: {
     instagram: "", // PENDIENTE: usuario real
     facebook: "", // PENDIENTE
@@ -119,7 +131,7 @@ export const pasosReserva = [
   },
   {
     titulo: "Envía la solicitud",
-    texto: "Nos llega por WhatsApp y te confirmamos si la fecha sigue libre.",
+    texto: "Déjanos tu nombre y tu celular. Te confirmamos si sigue libre.",
   },
   {
     titulo: "Paga el anticipo",
@@ -136,9 +148,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Cómo puedo reservar?",
-    a: site.contact.whatsapp
-      ? "Elige tus fechas en el calendario de este sitio, mira el precio total y envíanos la solicitud por WhatsApp. La reserva queda confirmada cuando recibimos el anticipo."
-      : "Muy pronto podrás enviar tu solicitud desde este sitio. Mientras tanto, elige tus fechas en el calendario para ver si están libres y cuánto cuesta la estadía.",
+    a: "Elige tus fechas en el calendario de este sitio, mira el precio total y envía la solicitud con tu nombre y tu celular. Te respondemos si la fecha sigue libre, y la reserva queda confirmada cuando recibimos el anticipo.",
   },
   {
     q: "¿Puedo cancelar o cambiar la fecha?",

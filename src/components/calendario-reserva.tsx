@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  FormularioSolicitud,
+  SolicitudEnviada,
+} from "@/components/formulario-solicitud";
 import { Button } from "@/components/ui";
 import {
   columnaDe,
@@ -17,6 +21,7 @@ import {
   type Disponibilidad,
 } from "@/lib/estadia";
 import { enlaceWhatsApp } from "@/lib/site";
+import { CONTACTO_VACIO, type Contacto, type Enviada } from "@/lib/solicitud";
 
 const DIAS_SEMANA = ["lu", "ma", "mi", "ju", "vi", "sá", "do"];
 
@@ -57,7 +62,7 @@ function useDisponibilidad() {
   return { ref, carga };
 }
 
-/** Calendario con precio. No aparta la fecha: la solicitud llega por WhatsApp. */
+/** Calendario con precio. No aparta la fecha: la solicitud llega al panel. */
 export function CalendarioReserva() {
   const { ref, carga } = useDisponibilidad();
   return (
@@ -89,28 +94,16 @@ function SinCalendario() {
           : "Recarga la página en unos minutos para ver las fechas libres y los precios."}
       </p>
       {enlace && (
-        <BotonWhatsApp enlace={enlace} className="mt-6">
+        <Button
+          href={enlace}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6"
+        >
           Preguntar por WhatsApp
-        </BotonWhatsApp>
+        </Button>
       )}
     </div>
-  );
-}
-
-function BotonWhatsApp(props: {
-  enlace: string;
-  className: string;
-  children: string;
-}) {
-  return (
-    <Button
-      href={props.enlace}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={props.className}
-    >
-      {props.children}
-    </Button>
   );
 }
 
@@ -122,6 +115,8 @@ function Selector({ datos }: { datos: Disponibilidad }) {
   const [llegada, setLlegada] = useState<string | null>(null);
   const [salida, setSalida] = useState<string | null>(null);
   const [personas, setPersonas] = useState(2);
+  const [contacto, setContacto] = useState<Contacto>(CONTACTO_VACIO);
+  const [enviada, setEnviada] = useState<Enviada | null>(null);
 
   const porDia = useMemo(
     () => new Map(noches.map((n) => [n.dia, n])),
@@ -162,6 +157,18 @@ function Selector({ datos }: { datos: Disponibilidad }) {
     if (salidas.has(dia)) return "disponible para salir";
     return sePuedeElegir(dia) ? "disponible para llegar" : "no disponible";
   };
+
+  if (enviada) {
+    return (
+      <SolicitudEnviada
+        enviada={enviada}
+        alPedirOtra={() => {
+          setEnviada(null);
+          quitarFechas();
+        }}
+      />
+    );
+  }
 
   return (
     <>
@@ -249,12 +256,7 @@ function Selector({ datos }: { datos: Disponibilidad }) {
 
       <div aria-live="polite" className="mt-5">
         {llegada && salida ? (
-          <Resumen
-            datos={datos}
-            llegada={llegada}
-            salida={salida}
-            personas={personas}
-          />
+          <Resumen datos={datos} llegada={llegada} salida={salida} />
         ) : (
           <p className="text-arena/80 text-sm">
             {llegada
@@ -271,6 +273,18 @@ function Selector({ datos }: { datos: Disponibilidad }) {
         >
           Quitar fechas
         </button>
+      )}
+      {llegada && salida && (
+        <Pedido
+          key={`${llegada} ${salida}`}
+          datos={datos}
+          llegada={llegada}
+          salida={salida}
+          personas={personas}
+          contacto={contacto}
+          alEscribir={setContacto}
+          alEnviar={setEnviada}
+        />
       )}
     </>
   );
@@ -299,13 +313,9 @@ function Resumen(props: {
   datos: Disponibilidad;
   llegada: string;
   salida: string;
-  personas: number;
 }) {
-  const { datos, llegada, salida, personas } = props;
+  const { datos, llegada, salida } = props;
   const c = cotizar(llegada, salida, datos);
-  const enlace = enlaceWhatsApp(
-    mensajeDeReserva({ ...c, llegada, salida, personas }),
-  );
   return (
     <>
       <p className="text-sm">
@@ -336,14 +346,43 @@ function Resumen(props: {
           </ul>
         </details>
       )}
-      {enlace ? (
-        <BotonWhatsApp enlace={enlace} className="mt-5 w-full">
-          Solicitar por WhatsApp
-        </BotonWhatsApp>
-      ) : (
-        <p className="text-oro-300 mt-4 text-sm">
-          Muy pronto podrás enviar tu solicitud desde aquí.
-        </p>
+    </>
+  );
+}
+
+/** El formulario y, si ya hay número, WhatsApp para quien prefiera escribir. */
+function Pedido(props: {
+  datos: Disponibilidad;
+  llegada: string;
+  salida: string;
+  personas: number;
+  contacto: Contacto;
+  alEscribir: (contacto: Contacto) => void;
+  alEnviar: (enviada: Enviada) => void;
+}) {
+  const { datos, llegada, salida, personas } = props;
+  const c = cotizar(llegada, salida, datos);
+  const enlace = enlaceWhatsApp(
+    mensajeDeReserva({ ...c, llegada, salida, personas }),
+  );
+  return (
+    <>
+      <FormularioSolicitud
+        estadia={{ llegada, salida, personas, total: c.total }}
+        contacto={props.contacto}
+        alEscribir={props.alEscribir}
+        alEnviar={props.alEnviar}
+      />
+      {enlace && (
+        <Button
+          href={enlace}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outline"
+          className="mt-4 w-full"
+        >
+          Prefiero escribir por WhatsApp
+        </Button>
       )}
     </>
   );

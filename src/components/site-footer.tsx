@@ -102,12 +102,20 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {site.name}. Todos los derechos
             reservados.
           </p>
-          <Link
-            href="/datos-personales"
-            className="hover:text-oro py-3 transition-colors"
-          >
-            Tratamiento de datos personales
-          </Link>
+          <div className="flex flex-wrap justify-center gap-x-6">
+            <Link
+              href="/reglas"
+              className="hover:text-oro py-3 transition-colors"
+            >
+              Reglas y condiciones
+            </Link>
+            <Link
+              href="/datos-personales"
+              className="hover:text-oro py-3 transition-colors"
+            >
+              Tratamiento de datos personales
+            </Link>
+          </div>
           <p>Hecho con cariño en los Llanos Orientales.</p>
         </div>
       </div>

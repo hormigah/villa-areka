@@ -7,13 +7,19 @@ export type Noche = {
   minimo: number;
 };
 
+/** Lo que se acepta al pedir la reserva. La versión cambia con cualquier corrección. */
+export type Condiciones = {
+  version: string;
+  reglas: { titulo: string; texto: string }[];
+  politica: string[];
+};
+
 /** Respuesta de /api/disponibilidad. La calcula el backend; el sitio solo suma. */
 export type Disponibilidad = {
   capacidadMaxima: number;
   aseo: number;
   anticipoPorcentaje: number;
-  /** Política de cancelación, una regla por renglón. */
-  politica?: string[];
+  condiciones: Condiciones;
   noches: Noche[];
 };
 
@@ -47,7 +53,11 @@ export const llegadasPosibles = (noches: Noche[]): Set<string> =>
       .map((n) => n.dia),
   );
 
-export function cotizar(llegada: string, salida: string, d: Disponibilidad) {
+export function cotizar(
+  llegada: string,
+  salida: string,
+  d: Pick<Disponibilidad, "noches" | "aseo" | "anticipoPorcentaje">,
+) {
   const elegidas = d.noches.filter((n) => llegada <= n.dia && n.dia < salida);
   const hospedaje = elegidas.reduce((suma, n) => suma + n.precio, 0);
   const total = hospedaje + d.aseo;

@@ -133,6 +133,8 @@ Configuradas en `src/lib/site.ts` (`integrations`) y por variables de entorno
 - **Solicitudes**: el formulario envía a `/api/solicitudes`, que las pasa al backend.
   El backend valida todo y fija el precio. El sitio **no aparta fechas**: las aparta el
   dueño al aceptar la solicitud en el panel.
+- **Reglas y política**: se cambian en el panel (`Reglas de la casa` y `Ajustes`). El
+  sitio las muestra en `/reglas` y en el formulario; no escribirlas aquí.
 - **Datos personales**: `/datos-personales` usa `site.responsable`. Completarlo antes
   de publicar el formulario.
 - **WhatsApp**: definir `NEXT_PUBLIC_WHATSAPP` y volver a publicar. Sin esa variable

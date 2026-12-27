@@ -1,5 +1,7 @@
 /** Solicitud de reserva: lo que escribe la persona y el envío a /api/solicitudes. */
 
+import type { Condiciones } from "./estadia";
+
 export type Contacto = {
   nombre: string;
   telefono: string;
@@ -27,13 +29,19 @@ export type Enviada = EstadiaPedida & {
   telefono: string;
 };
 
-type Resultado =
-  | { codigo: string | null }
-  /** Con `total`, el precio cambió desde que la persona abrió el calendario. */
-  | { error: string; total?: number };
+/** Trae `total` o `condiciones` si cambiaron desde que la persona abrió el calendario. */
+type Falla = { error: string; total?: number; condiciones?: Condiciones };
+
+type Resultado = { codigo: string | null } | Falla;
 
 export async function enviarSolicitud(
-  datos: EstadiaPedida & Contacto & { empresa: string; autoriza: boolean },
+  datos: EstadiaPedida &
+    Contacto & {
+      empresa: string;
+      autoriza: boolean;
+      acepta: boolean;
+      condiciones: string;
+    },
 ): Promise<Resultado> {
   try {
     const r = await fetch("/api/solicitudes", {
@@ -42,11 +50,11 @@ export async function enviarSolicitud(
       body: JSON.stringify(datos),
     });
     if (!r.ok) {
-      const falla = (await r.json()) as { error?: string; total?: number };
+      const falla = (await r.json()) as Partial<Falla>;
       return {
+        ...falla,
         error:
           falla.error ?? "No pudimos enviar tu solicitud. Intenta de nuevo.",
-        total: falla.total,
       };
     }
     const { codigo } = (await r.json()) as { codigo?: string | null };

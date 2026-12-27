@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { diaLargo, enPesos } from "@/lib/estadia";
+import { diaLargo, enPesos, type Condiciones } from "@/lib/estadia";
 import {
   enviarSolicitud,
   type Contacto,
@@ -16,6 +16,7 @@ const CAMPO =
 /** Datos de quien pide la reserva. Lo escrito se conserva si la persona cambia de fechas. */
 export function FormularioSolicitud(props: {
   estadia: EstadiaPedida;
+  condiciones: Condiciones;
   contacto: Contacto;
   alEscribir: (contacto: Contacto) => void;
   alEnviar: (enviada: Enviada) => void;
@@ -25,6 +26,8 @@ export function FormularioSolicitud(props: {
   const [error, setError] = useState("");
   // Si el precio cambió mientras la persona escribía, el siguiente envío acepta el nuevo.
   const [total, setTotal] = useState(estadia.total);
+  // Igual con las condiciones: si cambiaron, se muestran las nuevas para aceptarlas.
+  const [condiciones, setCondiciones] = useState(props.condiciones);
   const enCurso = useRef(false);
 
   const enviar = async (evento: FormEvent<HTMLFormElement>) => {
@@ -40,6 +43,8 @@ export function FormularioSolicitud(props: {
       total,
       empresa: String(formulario.get("empresa") ?? ""),
       autoriza: formulario.get("autoriza") === "on",
+      acepta: formulario.get("acepta") === "on",
+      condiciones: condiciones.version,
     });
     enCurso.current = false;
     if ("codigo" in r) {
@@ -54,6 +59,7 @@ export function FormularioSolicitud(props: {
     }
     setEnviando(false);
     if (r.total) setTotal(r.total);
+    if (r.condiciones) setCondiciones(r.condiciones);
     setError(
       r.total
         ? `El precio de estas fechas cambió: ahora es ${enPesos(r.total)}. Si estás de acuerdo, envía de nuevo.`
@@ -111,28 +117,31 @@ export function FormularioSolicitud(props: {
           <input name="empresa" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <div className="flex gap-3 text-sm">
-        <input
-          id="autoriza"
-          name="autoriza"
-          type="checkbox"
-          required
-          className="accent-oro mt-0.5 h-5 w-5 shrink-0"
-        />
-        <p className="text-arena/80">
-          <label htmlFor="autoriza">
-            Autorizo a Villa Areka a usar mis datos para responder esta
-            solicitud y gestionar mi reserva.
-          </label>{" "}
-          <Link
-            href="/datos-personales"
-            target="_blank"
-            className="hover:text-oro underline underline-offset-4"
-          >
-            Cómo cuidamos tus datos
-          </Link>
-        </p>
+      <div>
+        <Desplegable titulo="Política de cancelación">
+          {condiciones.politica.map((regla) => (
+            <li key={regla}>{regla}</li>
+          ))}
+        </Desplegable>
+        <Desplegable titulo="Reglas de la casa">
+          {condiciones.reglas.map((r) => (
+            <li key={r.titulo}>
+              <strong>{r.titulo}:</strong> {r.texto}
+            </li>
+          ))}
+        </Desplegable>
       </div>
+      {/* Con otra versión la casilla vuelve a quedar sin marcar. */}
+      <Casilla key={condiciones.version} nombre="acepta">
+        Acepto las reglas de la casa y la política de cancelación.
+      </Casilla>
+      <Casilla
+        nombre="autoriza"
+        enlace={{ href: "/datos-personales", texto: "Cómo cuidamos tus datos" }}
+      >
+        Autorizo a Villa Areka a usar mis datos para responder esta solicitud y
+        gestionar mi reserva.
+      </Casilla>
       <button
         type="submit"
         disabled={enviando}
@@ -152,6 +161,48 @@ export function FormularioSolicitud(props: {
         antes de pedirte el anticipo.
       </p>
     </form>
+  );
+}
+
+function Desplegable(props: { titulo: string; children: ReactNode }) {
+  return (
+    <details className="text-arena/80 text-sm">
+      <summary className="hover:text-oro flex min-h-11 cursor-pointer items-center underline underline-offset-4">
+        {props.titulo}
+      </summary>
+      <ul className="list-disc space-y-2 pb-3 pl-5">{props.children}</ul>
+    </details>
+  );
+}
+
+function Casilla(props: {
+  nombre: string;
+  enlace?: { href: string; texto: string };
+  children: ReactNode;
+}) {
+  const { nombre, enlace, children } = props;
+  return (
+    <div className="flex gap-3 text-sm">
+      <input
+        id={nombre}
+        name={nombre}
+        type="checkbox"
+        required
+        className="accent-oro mt-0.5 h-5 w-5 shrink-0"
+      />
+      <p className="text-arena/80">
+        <label htmlFor={nombre}>{children}</label>{" "}
+        {enlace && (
+          <Link
+            href={enlace.href}
+            target="_blank"
+            className="hover:text-oro underline underline-offset-4"
+          >
+            {enlace.texto}
+          </Link>
+        )}
+      </p>
+    </div>
   );
 }
 

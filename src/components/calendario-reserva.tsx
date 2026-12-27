@@ -334,18 +334,6 @@ function Resumen(props: {
       <p className="text-arena/75 mt-2 text-sm">
         Reservas con un anticipo de {enPesos(c.anticipo)}.
       </p>
-      {datos.politica && (
-        <details className="text-arena/80 mt-2 text-sm">
-          <summary className="hover:text-oro flex min-h-11 cursor-pointer items-center underline underline-offset-4">
-            Política de cancelación
-          </summary>
-          <ul className="list-disc space-y-2 pb-2 pl-5">
-            {datos.politica.map((regla) => (
-              <li key={regla}>{regla}</li>
-            ))}
-          </ul>
-        </details>
-      )}
     </>
   );
 }
@@ -369,6 +357,7 @@ function Pedido(props: {
     <>
       <FormularioSolicitud
         estadia={{ llegada, salida, personas, total: c.total }}
+        condiciones={datos.condiciones}
         contacto={props.contacto}
         alEscribir={props.alEscribir}
         alEnviar={props.alEnviar}

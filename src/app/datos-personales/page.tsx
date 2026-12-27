@@ -27,7 +27,7 @@ const apartados = [
   {
     titulo: "Qué datos guardamos",
     texto: [
-      "Tu nombre y tu celular, el correo y el mensaje si los escribes, y las fechas y el número de personas de la estadía. También guardamos la fecha en que nos autorizaste.",
+      "Tu nombre y tu celular, el correo y el mensaje si los escribes, y las fechas y el número de personas de la estadía. También guardamos la fecha en que nos autorizaste y las condiciones que aceptaste.",
       "No pedimos datos sensibles ni datos de tarjetas en este sitio.",
     ],
   },

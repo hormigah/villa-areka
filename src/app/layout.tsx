@@ -84,7 +84,7 @@ const lodgingJsonLd = {
   image: `${site.url}${defaultOgImage}`,
   priceRange: "$$",
   currenciesAccepted: "COP",
-  petsAllowed: false,
+  petsAllowed: true,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.location.vereda,

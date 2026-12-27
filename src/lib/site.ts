@@ -37,11 +37,10 @@ export const site = {
 
   /**
    * Responsable de los datos personales (Ley 1581 de 2012). Sale en /datos-personales.
-   * PENDIENTE: nombre completo o razón social, y un correo o teléfono de contacto.
-   * No publicar el formulario sin estos datos.
+   * PENDIENTE: un correo o teléfono de contacto; aún no existe (27 de diciembre de 2026).
    */
   responsable: {
-    nombre: "",
+    nombre: "Villa Areka",
     correo: "",
     telefono: "",
     direccion: "vereda Apiay, Villavicencio (Meta), Colombia",
